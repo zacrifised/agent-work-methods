@@ -41,13 +41,13 @@ dependencies: "python>=3.9 (stdlib only)"
 4. 准备**缺陷清单**（3 类各 1 条，含非词面），跑
    `--probe --defects <清单.json> --out <临时目录>` 生成凭证与注入文本；
    把注入文本并入被审对象的临时副本。凭证与清单**禁止交第二方**，副本即弃。
-5. 交第二方判读；按 `references/adjudication.md` 判读报出；
+5. 交第二方判读；按 `references/isolation.md` 的判读规则处理；
    **3 条未全报出或非词面未报出 ⇒ 判该轮复核无效**，重选第二方形态后重跑。
 6. 用 `assets/second-party-input.md` 渲染第二方输入文件，跑 `--check-input`；
    命中数 > 0 或占位符残留 > 0 时**阻断交接**。
 7. 比对两份结果，只提取分歧。
 8. 逐条裁决分歧，落 `assets/claim-ledger.md`。
-9. 标 `external_unverified`，按 `references/adjudication.md` 提取结构，不改成结论。
+9. 标 `external_unverified`，只取结构不改写成结论。
 
 **审核方**
 1. 凭实物判断，不采信自报的「已验证 / 已核对 / PASS」。
@@ -71,7 +71,7 @@ dependencies: "python>=3.9 (stdlib only)"
 1. 答案清单优先于提示词。
 2. 一致 ≠ 正确；不写「双方一致」当支持证据。
 3. **无分歧不得直接收工**：须先有 3 条全报出且非词面必报的有效性对照。
-4. 第二方结论是二级输入，按 `references/adjudication.md` 提取结构。
+4. 第二方结论是二级输入，只取结构不改成自己的结论。
 5. 只裁分歧；一致项放行**仅在三条全报出之后成立**。
 6. 分歧逐条写证据裁决；需决策的给选项 + 建议及其依据 + 完整出处。
 7. 不改被审对象、不宣布放行。
@@ -83,7 +83,6 @@ dependencies: "python>=3.9 (stdlib only)"
 | --- | --- | --- |
 | `references/isolation.md` | 答案清单 / 独立性档位 / 泄漏路径 / 隔离动作 / 有效性对照口径 | 派第二方前 |
 | `references/modes.md` | 五种模式的输入与输出骨架 | 选模式后 |
-| `references/adjudication.md` | 分歧分类、报出判读、提取结构、状态词映射、裁决顺序 | 出现分歧、判读报出时 |
 | `assets/second-party-input.md` | 第二方输入文件模板（含占位符契约） | 渲染输入、跑 `--check-input` 前 |
 | `assets/claim-ledger.md` | 复核台账模板 | 落盘时 |
 | `scripts/check_isolation.py` | 输入文件扫描 / 自检 / `--probe` 凭证生成（不预置样本） | 交付前、改 skill 后、有效性对照 |

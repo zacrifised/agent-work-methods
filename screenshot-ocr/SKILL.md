@@ -20,7 +20,7 @@ dependencies: "python>=3.9; see README.md and references/model-selection.md for 
 - 低容错场景已做盲读语义校对（看不到原文的子 agent 判读）
 - 交付含各级准确率数字（口径见 `references/model-selection.md`）、可枚举残余错误清单
 - 明确区分「已修 / 需人工定夺 / 证据不足」；证据不足输出 `?` + 候选，不给自信的错字
-- 动手前已扫 `references/pitfalls.md` 的无效手段与认知陷阱
+- 动手前已扫已知无效手段与认知陷阱
 ## WHEN → THEN
 **WHEN**：OCR 结果要作为后续工作依据，或需要判断 OCR 结果可信到什么程度。
 **THEN**：
@@ -42,7 +42,7 @@ dependencies: "python>=3.9; see README.md and references/model-selection.md for 
    语义判据只用于判读已定位候选，不用于定位。
 4. 残余错误不可枚举时不写「已完成」，标 `?` + 候选并说明证据缺口。
 5. 准确率数字必须带口径（CER 定义、样本、分母），不裸报百分比。
-6. 动手前扫 `references/pitfalls.md`；已实测无效的手段不重试。
+6. 动手前扫已知无效手段；已证伪的手段不重试。
 ## 资源索引表
 | 文件 | 内容 | 何时读 |
 | --- | --- | --- |
@@ -50,7 +50,6 @@ dependencies: "python>=3.9; see README.md and references/model-selection.md for 
 | `references/arbitration.md` | 异质第二引擎、分歧位、保守裁决、清单降噪 | 配置第二引擎 / 出复核清单 |
 | `references/semantic-proofreading.md` | 盲读语义校对判据、结果用法、边界 | 判断读不通 / 派盲读子 agent |
 | `references/glyph-recheck.md` | 无先验字形复核方法、三个坑 | 生僻字 / 低频字被替换 |
-| `references/pitfalls.md` | 已实测无效手段 + 认知陷阱 | **动手前先扫** |
 | `assets/proofread-prompt.md` | 盲读子 agent 输入模板 | 阶段 6 |
 | `scripts/ocr_cer.py` | 跑模型 + 算 CER + 列差异块 | 阶段 2 |
 | `scripts/winocr.ps1` | 第二引擎示例（按当前系统替换） | 阶段 3 |
@@ -65,4 +64,4 @@ dependencies: "python>=3.9; see README.md and references/model-selection.md for 
 - ❌ 语义判据用来定位可疑位（它只是定性器）。
 - ❌ 裸报准确率数字不带 CER 口径与分母。
 - ❌ 证据不足时给自信的错字，不写 `?` + 候选。
-- ❌ 未扫 `references/pitfalls.md` 就重试已实测无效的手段。
+- ❌ 未扫已知无效手段就重试已证伪的路径。

@@ -33,4 +33,4 @@
   去跑一个通过了也不会改变上线决定的用例。
 
 **谁在用**：`排查方法论 skill` 外部先验的成本账、
-`screenshot-ocr/references/model-selection.md` 的端到端成本账（276s vs 86s）。
+OCR 模型选择的端到端成本账（复核耗时主导时，低错误率模型反而更省）。
