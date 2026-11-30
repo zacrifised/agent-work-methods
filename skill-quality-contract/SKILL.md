@@ -2,7 +2,7 @@
 name: skill-quality-contract
 description: "Quality gate for a newly produced skill: both S1-S5 criteria and G1-G9 toolchain checks must pass for release. Optionally generates a leak-free handoff brief for an independent reviewer. Use when a skill has been authored and its quality must be checked."
 agent_created: true
-version: 2
+version: 1.0
 category: methodology
 platforms: [agent-agnostic]
 dependencies: "python>=3.9 (stdlib only) for scripts"
