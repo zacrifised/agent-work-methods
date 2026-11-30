@@ -1,0 +1,32 @@
+{
+  "started_at": "",
+  "flow": "",
+  "source_ref": "",
+  "artifact_path": "",
+  "artifact_hash": "",
+  "targets": [],
+  "runtime_config": {},
+  "expected_readback": {},
+  "workflow": {
+    "W1": "<阶段证据路径或原始输出位置，非空且不得填 done/ok>",
+    "W2": "<阶段证据路径或原始输出位置，非空且不得填 done/ok>",
+    "W3": "<阶段证据路径或原始输出位置，非空且不得填 done/ok>",
+    "W4": "<阶段证据路径或原始输出位置，非空且不得填 done/ok>",
+    "W5": "<阶段证据路径或原始输出位置，非空且不得填 done/ok>",
+    "W6": "<阶段证据路径或原始输出位置，非空且不得填 done/ok>",
+    "W7": "<阶段证据路径或原始输出位置，非空且不得填 done/ok>"
+  },
+  "commands": [
+    {
+      "command": "",
+      "purpose": "",
+      "required_when": "",
+      "skip_when": "",
+      "skip_proof": "",
+      "side_effect": "",
+      "evidence": "",
+      "failure_class": "",
+      "override": ""
+    }
+  ]
+}

@@ -37,3 +37,11 @@
 
 - 1.0：skill 质量门禁：S1–S5 质量判据与 G1–G9 自检，两组都通过才放行；
   可选生成无泄漏交接材料供外部独立评审；含检查脚本、术语说明与 README。
+
+## automation-flow-hardening
+
+- 1.0：副作用流程加固：manifest 冻结、read-back、skip proof、dry-run 六问与失败分类决策表；含自检脚本、术语说明与 README。
+
+## bayesian-triage-method
+
+- 1.0：贝叶斯式根因分诊：假设空间、似然比、判别实验、排他检验、机制声明门与结案分级；含先验案例库、术语说明与 README。
