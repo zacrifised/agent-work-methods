@@ -32,13 +32,13 @@ EXPECTED_PLACEHOLDERS = (
 
 # 两个外部验证脚本路径由环境变量注入；未设置时按当前用户目录推断。
 # 跨机使用时设置 SKILL_CONTRACT_VALIDATOR / SKILL_OFFICIAL_VALIDATOR 覆盖。
-CONTRACT_VALIDATOR = os.environ.get(
-    "SKILL_CONTRACT_VALIDATOR",
-    os.path.join(os.path.expanduser("~"), ".workbuddy", "scripts",
-                 "validate_skill_contract.py"))
+CONTRACT_VALIDATOR = os.environ.get("SKILL_CONTRACT_VALIDATOR")
+if not CONTRACT_VALIDATOR:
+    raise SystemExit("SKILL_CONTRACT_VALIDATOR not set: provide the path to your validator script")
 def _default_official_validator():
-    base = os.path.join(os.path.expanduser("~"), ".workbuddy", "plugins", "cache",
-                        "workbuddy-builtin")
+    base = os.environ.get("SKILL_OFFICIAL_VALIDATOR")
+    if not base:
+        return None
     if os.path.isdir(base):
         for name in sorted(os.listdir(base)):
             if name.startswith("skill-skill-creator"):
