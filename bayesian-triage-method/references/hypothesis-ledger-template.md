@@ -7,7 +7,7 @@
 | 假设 | 先验/依据 | 若成立应看到 | 已见证据 | 更新 | 下一个判别实验 | 成本 |
 |---|---|---|---|---|---|---|
 | H1 … | 高：PCGamingWiki 有明文记录 | 限制线程数后不再崩溃 | 崩溃固定在同一指令 | stronger | 施加 ProcessorCountLie shim | 低 |
-| H2 … | 中：火绒在运行 | 关闭防护后不再崩溃 | 崩溃栈无第三方模块 | hanging | 只加 shim、火绒不动，观察是否仍崩 | 低 |
+| H2 … | 中：某安全软件在运行 | 关闭防护后不再崩溃 | 崩溃栈无第三方模块 | hanging | 只加 shim、其他条件不变，观察是否仍崩 | 低 |
 | H3 … | 低：校验已通过 | 重下文件后恢复 | Steam 校验零重下 | excluded | — | — |
 
 更新值：`stronger / weaker / excluded / unchanged / hanging / leading-but-not-confirmed`
