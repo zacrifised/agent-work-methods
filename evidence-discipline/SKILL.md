@@ -128,3 +128,24 @@ dependencies: "none (documentation only)"
 - ❌ 停在 L1 / L2 就宣布「功能在跑」。
 - ❌ 工具失败无处理进入下一步；同因连败两次仍重试。
 - ❌ 只给下一步实验、不过结案判据。
+
+## 长调查状态与业务不变量（增量）
+
+### 调查状态持久化（防上下文压缩失真）
+长调查/多源取证时，把**原始证据落盘**、chat 只报路由判断/关键计数/高信号表/覆盖缺口/产物路径。
+在工作目录建 `investigation_state.json`（对象标识、目标窗口、已知 lane/env、受影响对象、关注点、当前阶段、覆盖状态），在**阶段边界**更新，不把中间日志粘进对话。
+压缩/中断/网络丢失后**从 state 文件恢复**，不从聊天史重建；只补查缺失源。优先读生成的 summary / coverage / manifest / high-signal，原文只在精确字段核对或组包时打开。
+
+### 业务不变量门禁（判 bug 前先立标准）
+说"这是 bug / 不是 bug / 定责任端 / 静默提单"之前，先写一段业务不变量台账：
+- `reported_symptom`：用户/视频/日志可见的现象
+- `business_invariant`：产品语言描述的期望规则（哪个阶段、哪个对象、哪些面/字段/事件必须一致/互斥/有序/在阈值内）
+- `invariant_source`：PRD / 设计评审 / case / 历史 bug / 用户澄清 / 提交设计等，附来源句柄与新鲜度风险
+- `context_read` / `context_gaps`：实际读了哪些、缺哪些
+- `expectation_conflicts` / `expectation_resolution` / `expectation_confidence`：来源冲突不默默平均，写明选哪个为什么，期望置信度与现象是否发生分开
+- `bug_judgment_status`：`confirmed_bug` / `not_bug` / `phenomenon_confirmed_expectation_missing` / `needs_business_confirmation`
+
+**日志只能证明"发生了什么"，业务不变量决定"算不算问题"**——现象确凿不代表期望确凿。用户只给现象并说"我觉得是 bug"时，当假设处理，不因日志证据充分就跳过期望验证。
+
+### 二手诊断处理
+他人 / MCP / 子 agent 给的根因分析当二手输入：记来源与是否独立验证，标 `external_unverified` / `external_partially_verified`；拆成 leading / suspended / weakened 三档假设；**现象置信度与根因置信度分开记**；下一步检查要指名数据源和判别手段，不写"再查更多日志"。外部结论不覆盖本地证据包。

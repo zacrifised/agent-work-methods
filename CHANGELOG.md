@@ -45,3 +45,18 @@
 ## bayesian-triage-method
 
 - 1.0：贝叶斯式根因分诊：假设空间、似然比、判别实验、排他检验、机制声明门与结案分级；含先验案例库、术语说明与 README。
+
+## deployment
+- 1.0：真机部署纪律：三层 freshness、单一产物 manifest、health 分级 fail-closed、并行边界、三轮读回、幂等+marker。
+
+## qa-context-synthesis
+- 1.0：QA 上下文包：11 字段、五档期望分级、写 case 前后反查、来源追溯。
+
+## commit-push-all
+- 1.0：多仓库提交顺序：先子仓后主仓、只当前分支、detached HEAD 停、禁强推与破坏性操作。
+
+## test-strategy-design
+- 增量：L1P 线上无感巡检——用户不可见、唯一前缀短生命周期数据、清理失败 failed_cleanup_required、不直接删 DB。
+
+## evidence-discipline
+- 增量：长调查状态持久化与 compact 恢复、业务不变量门禁、二手诊断 external_unverified 与现象/根因置信度分离。
