@@ -2,7 +2,7 @@
 name: bayesian-triage-method
 description: "Bayesian-style root-cause triage for non-trivial investigations where the symptom is known and the cause is not. Use when several explanations remain plausible, verification is costly, evidence conflicts, or a conclusion must survive challenge; it runs a cost-aware search over a hypothesis space with explicit likelihood updates, excluded alternatives, and discriminating experiments. Trigger: 根因是什么 / 为啥会这样 / 是不是回归 / 怎么排除 / 先查哪个."
 agent_created: true
-version: 1.1
+version: 1.2
 category: methodology
 platforms: [agent-agnostic]
 dependencies: "none (documentation only)"
@@ -12,7 +12,7 @@ dependencies: "none (documentation only)"
 
 ## 范围
 
-覆盖：现象已知、原因未知的非平凡调查（bug / 崩溃 / 性能 / 故障 / 运维诊断）。
+覆盖：现象已知、原因未知的非平凡调查（bug / 崩溃 / 性能 / 故障 / 运维诊断，以及画像 / insight / 归因 / 评估等需要多假设排除的结论）。
 不覆盖：现象与原因都已知的执行任务；单候选且验证成本低的直查。
 
 ## 完成判据
