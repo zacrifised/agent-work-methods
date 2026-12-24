@@ -2,7 +2,7 @@
 name: bayesian-triage-method
 description: "Bayesian-style root-cause triage for non-trivial investigations where the symptom is known and the cause is not. Use when several explanations remain plausible, verification is costly, evidence conflicts, or a conclusion must survive challenge; it runs a cost-aware search over a hypothesis space with explicit likelihood updates, excluded alternatives, and discriminating experiments. Trigger: 根因是什么 / 为啥会这样 / 是不是回归 / 怎么排除 / 先查哪个."
 agent_created: true
-version: 1.0
+version: 1.1
 category: methodology
 platforms: [agent-agnostic]
 dependencies: "none (documentation only)"
@@ -27,6 +27,8 @@ dependencies: "none (documentation only)"
 - 两轮外部先验已做（现象级 + 证据级）
 - 卡死信号命中时按 `references/agent-restart-protocol.md` 重启：上限 3 轮、每轮换切入角度
 - 结论由独立执行方按台账与报告的原始观测量复算；产出方不宣布放行，`ok` / 退出码 / 逐项 PASS 只作辅助
+
+- 给真人的结论说人话：把 `leading/hanging/excluded/weakened`、`P(E|H)`、`ok`/退出码/逐项 PASS 等台账字段留在台账与复算材料里；对用户说清「目前最可能是⋯、还排除不了⋯、下一步看什么、这一条凭什么能把它们分开」，不用状态标签和符号堆结论。结构化台账与真人结论互不替代
 
 ## WHEN → THEN
 
