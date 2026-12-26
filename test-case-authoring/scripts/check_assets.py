@@ -22,7 +22,7 @@ if hasattr(sys.stdout, "reconfigure"):
 STATUSES = {"covered", "out_of_scope", "pending_clarification", "gap"}
 DECLARED_CASES = ("真源存在", "覆盖索引状态合法", "gap 清零",
                   "case ID 可反查", "YAML 派生一致")
-CASE_ID = re.compile(r"\b(?:TC-\d+|case[._-]?\d+|C\d{2,})\b", re.I)
+CASE_ID = re.compile(r"\b(?:TC-\d+(?:-\d+)*|case[._-]?\d+|C\d{2,})\b", re.I)
 ROW = re.compile(r"^\|(.+)\|\s*$")
 
 
@@ -104,6 +104,12 @@ def selftest():
         # 故障 4：索引引用不存在的 case
         io.open(idx_p, "w", encoding="utf-8").write(good_idx.replace("TC-001 | covered", "TC-999 | covered"))
         ref_run, _ = check(td)
+        # 故障 4b：带子编号的 case ID 被截断导致假阴性（TC-24-01 与 TC-24-99 必须可区分）
+        io.open(case_p, "w", encoding="utf-8").write("# 用例\n\n## TC-24-01 弹窗\n")
+        io.open(idx_p, "w", encoding="utf-8").write(
+            good_idx.replace("TC-001 | covered", "TC-24-99 | covered"))
+        ref_trunc_run, _ = check(td)
+        io.open(case_p, "w", encoding="utf-8").write("# 用例\n\n## TC-001 登录\n步骤与预期。\n")
         # 故障 5a：YAML 少写（只触发 md_only）
         io.open(idx_p, "w", encoding="utf-8").write(good_idx)
         io.open(case_p, "w", encoding="utf-8").write("# 用例\n\n## TC-001 登录\n## TC-002 登出\n")
@@ -120,6 +126,7 @@ def selftest():
     inject = [no_src, bad_status, gap_run, ref_run]
     cases = [(name, base[i][1] and not inject[i][i][1])
              for i, name in enumerate(DECLARED_CASES[:4])]
+    cases[3] = ("case ID 可反查", cases[3][1] and not ref_trunc_run[3][1])
     cases.append((DECLARED_CASES[4], base[4][1]
                   and not md_only_run[4][1]
                   and not yaml_bad_run[4][1]

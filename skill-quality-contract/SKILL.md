@@ -44,6 +44,7 @@ dependencies: "python>=3.9 (stdlib only) for scripts"
 5. 一条信息只在一处：`release-gates.md` 是门禁真源，`assets/reviewer-prompt.md` 是 prompt 真源。
 6. 脚本参数化，默认 dry-run；新增泄漏 / 占位符缺失默认阻断落盘。
 7. 交付物对真人与机器均高可读：结构化字段 + 表格 + 完整出处 + 自足引用。
+8. **三层渐进式披露**：metadata（description 写清「做什么 + 何时触发」）→ SKILL.md 主体 → bundled resources（references / assets）；同一规则正文只在一处保留、其余只留指针（可观测判据：同一规则正文重复处数 = 0）；大 references 在 SKILL.md 给 grep 模式，不整篇塞进主体。
 
 ## 资源索引
 

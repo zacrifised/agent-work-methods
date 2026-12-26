@@ -1,6 +1,6 @@
 ---
 doc_type: release_gate_spec
-applies_to: "skill 质量门禁与独立复核"
+applies_to: "产出工作相关 skill 时的专家评审"
 gate_semantics: "逐项二值通过；全过才放行；分数仅诊断输出，不作启用开关"
 score_role: diagnostic_only
 version: 5
@@ -35,11 +35,11 @@ version: 5
 
 | # | 判据 | 操作定义（什么算过） | 可观测判据 |
 | --- | --- | --- | --- |
-| S1 | 平台契约 | **C12 仅扫 SKILL.md，不替代 S2 的逐文件扫描**；对**每个**被评 skill 目录跑 `python <contract-validator> <skill-dir>`；再跑官方 `quick_validate.py <skill-dir>` | 契约 14 项逐项 PASS；官方输出 `Skill is valid!`；两脚本完整绝对路径见材料包第 2 节 |
+| S1 | 平台契约 | **C12 仅扫 SKILL.md，不替代 S2 的逐文件扫描**；对**每个**被评 skill 目录跑 `python <作者路径>\.workbuddy\scripts\validate_skill_contract.py <skill-dir>`；再跑官方 `quick_validate.py <skill-dir>` | 契约 14 项逐项 PASS；官方输出 `Skill is valid!`；两脚本完整绝对路径见材料包第 2 节 |
 | S2 | 本体纯度 | **适用范围 = SKILL.md 本体 + 执行类 references**；逐文件 Grep 下方 S2 词表，命中的「执行判定依据 / 台账字段」按例外放行。**先验素材类文档**（案例库 / 参照实例）由审核方按文件名判定豁免，产出方不预写豁免清单；其中的「实测值 / 先验含义 / 表象陷阱」属数据字段，不按叙述类判 FAIL | 适用范围内叙述类命中 = 0；例外项与豁免项逐条给行号与判断；语义候选留痕条数 = `semantic_count`（或逐条说明豁免） |
 | S3 | 检测层自验证 | **纯文档 skill 无自检脚本时改核 `scripts/fault_injection_suite.py` 的注入对照，并写明适用/豁免**；对每个自检脚本跑 `--selftest`；在临时副本注入 4 类故障：删项 / 词表或检查项表改空 / 扫描器源码改空 / 退出码短路恒 0；另核「单个 case 的 ok 写死恒真」这一自指极限形态 | 前 3 类注入后 `exit != 0` 或证据层翻红；退出码短路形态按 `EVIDENCE_JSON` 的 `coverage_ok` 与 `failed` / `gates_false` 原始列表复算为不通过（记通道异常，不采信 rc）；自指极限形态**由独立执行方按逐项返回与 `observations` 复算覆盖**，不要求脚本翻红。逐类注入命令、stdout 与 `EVIDENCE_JSON` 原文见动态取证文件 |
 | S4 | 判定权外移 | 核完成判据是否要求按原始观测量复算，且不采信脚本 `ok` / 逐项打印 / 退出码作放行依据 | 逐条给一手证据；不存在「退出码 0 即完成」的判据 |
-| S5 | 口径一致 | 核**包内实存的**主文件 / references / 模板（有 scripts 时含脚本）对「何时用 / 完成判据 / 不宣布放行」一致，且无失效节号引用 | 不一致 = 0；失效引用 = 0 |
+| S5 | 口径一致 | 核**包内实存的**主文件 / references / 模板（有 scripts 时含脚本）对「何时用 / 完成判据 / 不宣布放行」一致，且无失效节号引用；同一规则正文只在一处保留、其余只留指针（三层渐进式披露：metadata / SKILL.md 主体 / bundled resources） | 不一致 = 0；失效引用 = 0；同一规则正文重复处数 = 0 |
 
 **S2 词表**：`理由：` / `因为` / `为什么` / 来源 URL / `20xx-xx-xx` / `沿革` / `教训` /
 `实测`。**语义类**（教学性对比 / 其他 skill 名）不作字面词表项，由审核方独立判读，不计入机械命中。
@@ -54,8 +54,9 @@ version: 5
 
 ## 判定规则
 
-裁定权归审核方。S2 语义类由审核方独立判读、不计字面词表，对 `semantic_hits` 逐条留痕。
-G1–G9 保持二值语义。
+**版本 5 变更（经独立评审授权）**：移除内嵌的 22 行跨对象裁定表
+（裁定权回归审核方）；S2 语义类改为审核方独立判读、不计字面词表，并要求对 `semantic_hits` 逐条留痕；G5 补 §4 自检的实跑断言；
+工具链索引补 `scripts/scan_s2_exceptions.py`。变更范围仅限本节与上述判据行，不改动 G1–G9 的二值语义。
 
 - **全过才放行**：S1–S5 全部 PASS 且 G1–G9 无 FAIL = 可放行；任一项 FAIL = 不放行。
 - **不设分数阈值**：评分只作趋势、增量对比与发现盲点。
