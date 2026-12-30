@@ -2,7 +2,7 @@
 name: deployment
 description: "Design and execute real-device deployment and batch installation so that the exact same artifact is installed everywhere and proven by read-back. Use when syncing code, building, and installing to one or more devices. Trigger: 部署 / 真机安装 / 批量装机 / 更新包 / 同步代码构建安装."
 agent_created: true
-version: 1
+version: 1.0
 category: engineering
 platforms: [agent-agnostic]
 dependencies: "none (documentation only)"

@@ -2,7 +2,7 @@
 name: automation-flow-hardening
 description: "Design, modify, and review automation flows with side effects (batch scripts, deploys, environment sync, CI) so they are reviewable, recoverable, parallel-safe, and explainable rather than merely passing once. Use when writing batch/deploy/sync scripts, reviewing an automation failure, or deciding whether a command should run. Trigger: 批处理 / 部署脚本 / 环境同步 / 这条命令该不该执行 / 自动化复盘."
 agent_created: true
-version: 3
+version: 1.0
 category: engineering
 platforms: [agent-agnostic]
 dependencies: "python>=3.9 (stdlib only)"

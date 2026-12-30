@@ -10,6 +10,7 @@
 - 1.0：改动后低成本验证：Q1 正向观测、Q2 回归、L0/L1/L2 分级、检测器自检与还原确认；含检查脚本、术语说明与 README。
 
 ## evidence-discipline
+- 增量：长调查状态持久化与 compact 恢复、业务不变量门禁、二手诊断 external_unverified 与现象/根因置信度分离。
 
 - 1.1：增 F11 证据定级与完成判据项；现场状态先核上游归属再定级，末端产物的流程分析改用过程文档。
 - 1.0：结论分级、先读后断、阳性对照、时间轴核实、结案判据与 16 项开工检查；含术语说明与 README。
@@ -24,6 +25,7 @@
 - 1.0：测试证据与产物纪律：职责边界、失败八类主类、覆盖反查、源文档留存、提单与缺陷闭环；含术语说明与 README。
 
 ## test-strategy-design
+- 增量：L1P 线上无感巡检——用户不可见、唯一前缀短生命周期数据、清理失败 failed_cleanup_required、不直接删 DB。
 
 - 1.0：从项目特征推导测试策略：L0–L3 分层、三角色判定、质量目标边界、CI 接入层级与稀缺资源门禁；含术语说明与 README。
 
@@ -63,8 +65,3 @@
 ## commit-push-all
 - 1.0：多仓库提交顺序：先子仓后主仓、只当前分支、detached HEAD 停、禁强推与破坏性操作。
 
-## test-strategy-design
-- 增量：L1P 线上无感巡检——用户不可见、唯一前缀短生命周期数据、清理失败 failed_cleanup_required、不直接删 DB。
-
-## evidence-discipline
-- 增量：长调查状态持久化与 compact 恢复、业务不变量门禁、二手诊断 external_unverified 与现象/根因置信度分离。

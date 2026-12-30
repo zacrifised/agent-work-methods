@@ -2,7 +2,7 @@
 name: commit-push-all
 description: "Commit and push a main repository together with its changed sub-repos in the correct order. Use only when the user explicitly asks to commit and push all changes across repositories. Trigger: 提交推送所有改动 / 全部提交并推 / commit and push all."
 agent_created: true
-version: 1
+version: 1.0
 category: engineering
 platforms: [agent-agnostic]
 dependencies: "none (documentation only)"

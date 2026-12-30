@@ -2,7 +2,7 @@
 name: qa-context-synthesis
 description: "Synthesize PRD, reviews, meeting notes, prototypes, cases and execution evidence into a traceable QA context package before authoring cases, designing L1, executing, or reviewing defects. Use when you need to answer 'what are we testing based on'. Trigger: 测试用例上下文 / 需求综合 / 上下文包 / 基于什么测."
 agent_created: true
-version: 1
+version: 1.0
 category: qa
 platforms: [agent-agnostic]
 dependencies: "none (documentation only)"
