@@ -1,8 +1,8 @@
 ---
 name: skill-quality-contract
-description: "Quality gate for a newly produced skill: both S1-S5 criteria and G1-G9 toolchain checks must pass for release. Optionally generates a leak-free handoff brief for an independent reviewer. Use when a skill has been authored and its quality must be checked."
+description: "Quality gate for a newly produced skill: both S1-S5 criteria and G1-G9 toolchain checks must pass for release. Optionally generates a leak-free handoff brief for an independent reviewer. Use when a skill has been authored and its quality must be checked. Trigger: skill 质量校验 / 放行判据 / 门禁自检 / 交接材料包 / 新 skill 验收."
 agent_created: true
-version: 1.0
+version: 1.1
 category: methodology
 platforms: [agent-agnostic]
 dependencies: "python>=3.9 (stdlib only) for scripts"
@@ -26,7 +26,7 @@ dependencies: "python>=3.9 (stdlib only) for scripts"
 3. 按放行判据逐项核被评 skill，抽查一手证据，不采信自报；并核交接链路自检无阻断。
 4. 输出格式：完整定位 + 行号 + 原文片段 + 一句人话「在问什么」。
 
-**两组门禁**：S1–S5（skill 质量判据）全部 PASS 且 T1–T9（工具链自检）无 FAIL 才放行，两组不互相替代。判定规则、故障推翻要求、交付前动作全部以放行判据文件为准，本文件不重复。独立执行方另跑故障注入套件，按 `EVIDENCE_JSON` 的 `observations` 复算，不按退出码或逐项 PASS 字样判定。
+**两组门禁**：S1–S5（skill 质量判据）全部 PASS 且 G1–G9（工具链自检，与行为闸门 G1–G12 不同命名空间）无 FAIL 才放行，两组不互相替代。判定规则、故障推翻要求、交付前动作全部以放行判据文件为准，本文件不重复。独立执行方另跑故障注入套件，按 `EVIDENCE_JSON` 的 `observations` 复算，不按退出码或逐项 PASS 字样判定。
 
 **流程治理门禁**：与「评审 skill 好不好」互补，只核流程走没走对。先判断该由哪个 governing skill 治理本次工作，再核该 skill 是否被遵循、预期产物与证据是否交付；只审流程，不执行业务实现；发现偏离 route back 到 governing skill，不在本层替它修复；结论区分「流程正确 / 流程偏离 / 证据不足」，不给产品真值判定。
 
@@ -40,13 +40,13 @@ dependencies: "python>=3.9 (stdlib only) for scripts"
 - **skill 内核自足、与输出格式解耦**：skill 规定的是产出内容所依据的规则 / 约束 / 边界 / 正反例，不把某种格式写成内核硬约束，也不对平台默认格式作「吸收 / 未吸收」声明。用户未指定格式时按宿主一贯默认兜底（文字版产物 md、自绘图 svg、脚本按编程语言选型、其他按对应载体默认）；用户显式指定格式（如画像要 docx）时即按指定格式产出或转换，不因默认格式拒绝或锁死路径（目标格式 ≠ 转换路径，见 `conduct-v2.md`〈目标格式 ≠ 转换路径〉）。格式是表象、由转换层承担，不是 skill 内核或流程治理 gate 的判据。
 
 ## 完成判据
-- S1–S5 全部 PASS 且 T1–T9 无 FAIL；任一项不过则修后重跑。
+- S1–S5 全部 PASS 且 G1–G9 无 FAIL；任一项不过则修后重跑。
 - 材料包与 prompt 无答案泄漏；审核方为新会话、逐项核一手证据。
 - 独立执行方按原始观测量复算故障注入结果。
 - 被评 skill 元数据与渐进式披露核过：description 具体可触发、无同一规则正文双处复制、大 references 有检索入口（细则仍以放行判据文件为准，不在本文件重定义 S1–S5）。
 - 不判断、不发起专家评审；不拿专家结论直接改成自己的结论；不用本方法复评它自己。
 
-**【STOP：S1–S5 判据定义、放行判据文件、审核 prompt 均在包外真源，包内不提供。需要精确判定时停下来问用户，不凭字面猜。】**
+**判据入口**：S1–S5 与 G1–G9 判据在 `references/release-gates.md`，审核 prompt 在 `assets/reviewer-prompt.md`；精确判定读对应文件，不凭字面猜。
 
 ## 平台/环境依赖
 门禁脚本 `verify_gates.py`、`fault_injection_suite.py`、`build_handoff.py`、`scan_s2_exceptions.py` 由新机器按本机环境组装；脚本调用的外部验证器路径须在本机重新设定，材料包中的路径说明随之改变。

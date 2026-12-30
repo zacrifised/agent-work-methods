@@ -2,7 +2,7 @@
 name: evidence-discipline
 description: "Executable checklist for conclusion grading and evidence-first reasoning. Use for non-trivial diagnosis, root-cause analysis, technical judgment, data interpretation, and decisions about whether to continue investigating or close. Trigger: 排查 / 根因 / 结论 / 判断 / 评估 / 是不是有问题 / 要不要换 / 数据分析 / 验证 / 结案 / 止损 / 不用追了."
 agent_created: true
-version: 1.0
+version: 1.1
 category: qa
 platforms: [agent-agnostic]
 dependencies: "none (documentation only)"
@@ -26,6 +26,7 @@ dependencies: "none (documentation only)"
 - 「吻合」声明核过独立测量链；功能在运行用 L3 实际交付层证据
 - 任何工具失败都经过熔断四选一处理，不无处理进入下一步
 - 准备输出「下一步判别实验」前过结案判据
+- 现场状态定级前已核上游产物与过程归属；一等读数未被自述或旧快照覆盖
 
 ## WHEN → THEN
 
@@ -70,6 +71,7 @@ dependencies: "none (documentation only)"
 - **F7 不交付未验证的东西**。
 - **F9 时间轴对齐**：禁止用事后才成立的条件解释更早的观察；核实不了留作未解释项。
 - **F10 工具失败不得无处理进入下一步**：同因 2 次即熔断，下一步必须是换工具 / 换子任务 / 问用户 / 报告阻塞之一。
+- **F11 证据定级**：判还原 / 同步链路的现场状态前先核上游产物与过程由谁给。包与指示都由执行方给出时，按落位实物（文件 / 行数 / 版本标记 / 失败输出）作一等读数；包或指示偏差造成的错误现状按观测值使用，不因结果不对降格。包或指示由使用者自行给出时，落位实物只作比对线索。末端产物（画像等）不作流程分析依据，改用产出它的过程文档。还原侧发生独立修改时，该部分在 diff 反向同步完成前不按原样落位读。
 
 ## 熔断检查（执行中）
 

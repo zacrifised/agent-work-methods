@@ -2,7 +2,7 @@
 name: methodology-kernel
 description: "Single source of truth for cross-domain methodology principles: observation, experiment, conclusion, closure, and evolution. Use when two skills' rules appear to conflict, when writing a conclusion, judging evidence direction, promoting an experience into a rule, retracting a claim, or deciding whether to keep investigating. Trigger: 口径冲突 / 单一真源 / 原则 / 方向不对称 / 排他 / 代理指标 / n=1 / 沉淀规则 / 撤回 / 自进化 / 结案 / 止损 / 证明标准 / 什么时候停."
 agent_created: true
-version: 1.0
+version: 1.1
 category: methodology
 platforms: [agent-agnostic]
 dependencies: "none (documentation only)"
@@ -12,7 +12,7 @@ dependencies: "none (documentation only)"
 
 ## 范围
 
-覆盖：跨领域通用原则的单一真源（P0–P18）、原则冲突时的优先级、规则自进化闸门。
+覆盖：跨领域通用原则的单一真源（P0–P19）、原则冲突时的优先级、规则自进化闸门。
 不覆盖：任何具体领域的操作流程；各 skill 引用本内核，不复制原则正文。
 
 ## 完成判据
@@ -92,6 +92,12 @@ dependencies: "none (documentation only)"
 
 > P14/P15 属「进化」组，编号故意留空，避免把改规则的元原则混进结论组。
 
+### 决策（P19）
+
+| # | 原则 | 一句话 |
+| --- | --- | --- |
+| P19 | 整体成本按端到端结算 | 按「会不会再发生 / 要不要再改 / 返工是否往下游放大」算成本，不按当次改动耗时 |
+
 ### 进化（P14–P15）
 
 | # | 原则 | 一句话 |
@@ -147,6 +153,7 @@ dependencies: "none (documentation only)"
 | `references/conclude.md` | P8–P13 结论原则 + 候选关系表 | 写结论 / 判排他 |
 | `references/closure.md` | P16–P18 结案原则 | 判断还追不追 / 何时停 |
 | `references/evolve.md` | P14–P15 + 五闸门 | 升格规则 / 撤回说法 |
+| `references/decision.md` | P19 决策原则四段式 | 给 ABC 选项 / 算改动方案的端到端成本 |
 
 ## 反例
 

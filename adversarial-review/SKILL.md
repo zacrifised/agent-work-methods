@@ -2,7 +2,7 @@
 name: adversarial-review
 description: "Independent adversarial review of conclusions, plans, and deliverables through an information-isolated second party. This skill should be used when a judgment is about to be delivered, a plan needs challenge, or a draft needs blind proofreading, and no deterministic verification is available. Trigger: 复核一下 / 帮我挑刺 / 压力测试这个方案."
 agent_created: true
-version: 1.0
+version: 1.1
 category: methodology
 platforms: [agent-agnostic]
 dependencies: "python>=3.9 (stdlib only)"
@@ -76,7 +76,7 @@ dependencies: "python>=3.9 (stdlib only)"
 6. 分歧逐条写证据裁决；需决策的给选项 + 建议及其依据 + 完整出处。
 7. 不改被审对象、不宣布放行。
 8. 改本 skill 任一文件后跑 `python scripts/check_isolation.py --selftest`，贴原始观测量。
-9. **交付态默认判据（免显式声明）**：凡交付给下游消费（人 review、交接、评审、入库）的产物，一律按**最终态**审查：过程标注残留（来源锚点、期望分级、待确认标记、内部档位词、生成过程痕迹、评审批注载体）直接按「词面泄漏 / 处置状态」报出，不依赖产出方临时声明「这是最终产物」；仅显式标注为「过程态 / 编写态 / 评审态中间稿」的产物豁免。
+9. **交付态默认判据（审核方不依赖声明，产出方仍须显式写明）**：凡交付给下游消费（人 review、交接、评审、入库）的产物，一律按**最终态**审查：过程标注残留（来源锚点、期望分级、待确认标记、内部档位词、生成过程痕迹、评审批注载体）直接按「词面泄漏 / 处置状态」报出，不依赖产出方临时声明「这是最终产物」；仅显式标注为「过程态 / 编写态 / 评审态中间稿」的产物豁免。产出方送审契约仍按第 10 条强制写明消费判定；缺项按流程偏离记录，不改变审核方按最终态判读的门槛。
 10. **送审强制消费判定**：可观测判据强制含「交付态消费判定（最终态 / 过程态）」，最终态还须给出可机械判读的目标状态（过程标注 0 残留）与反向禁令（不得反向要求其余节点补来源或分级标注）；无上下文第二方不自行读 skill 文本，省略即送审契约缺口。
 11. **覆盖度对照 ≠ 有效性对照**：有效性对照验检测器能抓到已知故障；覆盖度对照全量形式覆盖原始观测量 + 验声称落点存在性，覆盖不足不得按一致项放行。
 

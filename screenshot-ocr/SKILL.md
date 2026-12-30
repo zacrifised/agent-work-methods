@@ -2,7 +2,7 @@
 name: screenshot-ocr
 description: "Text OCR with measurable accuracy guarantees for screenshots and scans. Use when OCR output feeds downstream work, when accuracy must be quantified, or for low-tolerance documents (PRD, contracts, acceptance criteria, test cases). Covers model selection, heterogeneous-engine disagreement triage, glyph reconfirmation, and blind semantic proofreading. Trigger: CER / OCR 选型 / 截图文字提取 / OCR 错别字校对 / 准确率评估."
 agent_created: true
-version: 1.0
+version: 1.1
 category: qa
 platforms: [agent-agnostic]
 dependencies: "python>=3.9; see README.md and references/model-selection.md for the full dependency list"
@@ -22,7 +22,7 @@ dependencies: "python>=3.9; see README.md and references/model-selection.md for 
 - 明确区分「已修 / 需人工定夺 / 证据不足」；证据不足输出 `?` + 候选，不给自信的错字
 - 动手前已扫已知无效手段与认知陷阱
 ## WHEN → THEN
-**WHEN**：OCR 结果要作为后续工作依据，或需要判断 OCR 结果可信到什么程度。
+**WHEN**：输入是截图 / 图片 / PDF / 在线文档等任意载体且文字要作为后续工作依据（尤其大小写敏感 ID、链接、编号），或 OCR 结果要进入下游、要评估可信度。
 **THEN**：
 1. 判断是否电子文本渲染；能取原始文本则取之并结束。
 2. 用 `scripts/ocr_cer.py` 跑 PP-OCRv5 server 主结果，算 CER、列差异块。
