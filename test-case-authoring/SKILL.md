@@ -2,7 +2,7 @@
 name: test-case-authoring
 description: "Author, revise, or restructure test case assets from requirement documents (PRD, design, review notes, prototypes, meeting notes). Use when building a new case suite, adding boundary or regression cases, syncing Markdown sources with derived YAML, or maintaining coverage matrices. Trigger: 写用例 / 补边界 case / 测试点分析 / 覆盖矩阵 / 用例改写."
 agent_created: true
-version: 1.2
+version: 1.3
 category: qa
 platforms: [agent-agnostic]
 dependencies: "python>=3.9 (stdlib only)"
@@ -47,7 +47,7 @@ dependencies: "python>=3.9 (stdlib only)"
 ## 硬规则
 
 1. QA 黑盒优先：从客户可感知结果、业务风险和验收证据出发；源码 / 变量名 / handler / 实现分支只作诊断线索，不作预期或通过条件。
-2. 输入先行：不明确就澄清或标待确认，不擅自补写、改写或替产品定口径。
+2. 输入先行：不明确就澄清或标待确认，不擅自补写、改写或替产品定口径。 **默认从严，有显式指定按指定**：用户给出参考 case / 指定粒度或样例时按指定产出并标明依据；指定粒度较粗或不明确时仍可按指定粒度产出，不因未达默认细度停机；指定未覆盖维度按默认从严，不由实现反推新增预期。
 3. 显式覆盖：PRD 明确项逐项可反查；模块级覆盖不等于完成。
 4. 边界成对、一致性闭环、变体矩阵、状态生命周期四条不得省略。
 5. Markdown 是人工真源、派生数据是产物；双向一致，`gap` 不静默通过。
@@ -57,7 +57,7 @@ dependencies: "python>=3.9 (stdlib only)"
 9. 技术验证点写成明确值或明确判断方式；数据一致性 case 写清如何复算或对账。
 10. 显式写假设项与不覆盖项；P0/P1 要能解释业务价值，不因「看起来重要」标高。
 11. 标题低理解成本、用户可观察结果导向；case 对 PM / 开发 / QA / agent 都可读。
-12. 输入仍不足时明确标「待补输入后继续」，不假装完成。
+12. 输入仍不足时明确标「待补输入后继续」，不假装完成。 **执行中补漏**：执行/评审中发现检查点应查而 case 遗漏的项可补齐并同步覆盖索引；补漏留痕、不冲突、不脑补实现细节。
 13. 通用且跨需求稳定成立的纠偏才升级为 skill 规则；一次性场景只进本次假设项。
 14. 完成前验证贴原始输出；不采信断言自报 PASS。
 15. 产出方不宣布放行；放行由独立执行方按原始观测量复算决定。
