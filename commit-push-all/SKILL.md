@@ -2,7 +2,7 @@
 name: commit-push-all
 description: "Commit and push a main repository together with its changed sub-repos in the correct order. Use only when the user explicitly asks to commit and push all changes across repositories. Trigger: 提交推送所有改动 / 全部提交并推 / commit and push all."
 agent_created: true
-version: 1.0
+version: 1.1
 category: engineering
 platforms: [agent-agnostic]
 dependencies: "none (documentation only)"
@@ -17,6 +17,7 @@ dependencies: "none (documentation only)"
 
 ## 核心流程（顺序不可颠倒）
 
+0. **推前先拉最新（机械）**：每个目标仓库在开始改动或 push 前，先 `fetch` 并核当前分支与远端关系，用 `pull --ff-only` 拉到最新再开始改；若本地已有未推送提交或与远端分叉，先停并报告，不盲目 pull、不强推；push 后核 HEAD 与 origin 当前分支一致。
 1. 检查主仓库 + 范围内有改动的子仓库状态。
 2. 只处理范围内有改动的子仓库；明确排除的子模块即使有改动也忽略（除非用户点名）。
 3. 先提交推送所有目标子仓库：每个只在当前分支做 `add -A` → `commit` → `push`，不 checkout / switch / 新建分支。
@@ -40,6 +41,7 @@ dependencies: "none (documentation only)"
 
 - 子仓全部 push 成功后才动主仓（可核对顺序）
 - 无强推 / amend / rebase / reset / checkout
+- 每个目标仓库在改动/push 前已拉取到远端最新（或已核无分叉并报告），push 后 HEAD 与远端一致
 - detached HEAD 或 push 失败已停并报告
 - 忽略的仓库逐项列出
 
